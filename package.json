@@ -22,7 +22,7 @@
   ],
   "license": "MIT",
   "author": "TranscriptFetch <support@transcriptfetch.com>",
-  "homepage": "https://transcriptfetch.com/mcp-server",
+  "homepage": "https://transcriptfetch.com/docs/mcp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/TranscriptFetch/mcp-server.git"

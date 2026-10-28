@@ -20,11 +20,15 @@ Runs locally over stdio and calls the TranscriptFetch API with your key. Prefer 
 
 | Tool | What it does |
 |---|---|
-| `get_transcript` | Transcript for a video. YouTube, TikTok, Instagram, or a direct media URL. Set `ai_fallback: true` to transcribe the audio when no captions exist (typically ~30 seconds for short videos, longer for long ones) |
-| `search_videos` | Search YouTube by keyword |
-| `list_channel_videos` | List a YouTube channel's videos (handle, ID, or URL) |
-| `list_playlist_videos` | List a YouTube playlist's videos (ID or URL) |
+| `get_transcript` | Transcript for a video: YouTube, TikTok, Instagram, or a direct media URL. When a video has no captions but has speech, the audio is transcribed automatically; `ai_fallback: true` goes straight to the audio. Optional `markdown` (timestamped, linked paragraphs), `chunks` (about 500 tokens each, for a vector store) and `timestamps: false` for text only |
+| `search_videos` | Search YouTube (default), TikTok or Instagram. On YouTube, filter by `upload_date`, `duration` and `captions`, and `sort` by views |
+| `search_channels` | Find YouTube channels (default) or playlists by keyword |
+| `list_channel_videos` | A YouTube channel's videos, Shorts or live streams (`tab`), sorted newest, popular or oldest, or searched with `query`; also a TikTok or Instagram profile |
+| `list_channel_playlists` | A YouTube channel's playlists, or its podcasts |
+| `list_playlist_videos` | A YouTube or TikTok playlist's videos |
 | `get_credits` | Remaining credit balance for the key. Never billed |
+
+These are the same seven tools, with the same inputs, as the hosted server at `https://transcriptfetch.com/mcp`: `npm run sync-tools` regenerates them from its public card.
 
 Pricing is per successful result: a caption fetch or a video list costs 1 credit, and AI transcription of the audio costs 1 credit per started 5 minutes of audio, charged only on delivery. Failed, blocked and empty results are never charged, which matters on short-form video where many clips have no speech at all.
 

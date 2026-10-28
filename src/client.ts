@@ -1,4 +1,4 @@
-/** Thin client for the TranscriptFetch v1 API, used by the tool handlers. */
+/** Thin client for the TranscriptFetch API, used by the tool handlers. */
 
 import { VERSION } from "./version.js";
 

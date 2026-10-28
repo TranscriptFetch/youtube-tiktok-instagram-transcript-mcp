@@ -3,6 +3,26 @@
 All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-10-28
+
+### Added
+
+- `search_channels`: find YouTube channels or playlists by keyword.
+- `list_channel_playlists`: a YouTube channel's playlists or podcasts.
+- The hosted server's options on the existing tools: `platform`, `upload_date`,
+  `duration`, `sort` and `captions` on `search_videos`; `tab`, `sort` and
+  `query` on `list_channel_videos`; `timestamps`, `markdown` and `chunks` on
+  `get_transcript`. TikTok and Instagram profiles and TikTok playlists are
+  listed too.
+- `npm run sync-tools` regenerates the tool definitions and server instructions
+  from the hosted server's public card, so the two servers stay identical.
+
+### Changed
+
+- Calls the v2 API. `get_transcript` follows the hosted tool: a video with no
+  captions but likely speech is transcribed from its audio automatically
+  (billed on delivery); `ai_fallback: true` goes straight to the audio.
+
 ## [0.2.8] - 2026-10-02
 
 ### Fixed

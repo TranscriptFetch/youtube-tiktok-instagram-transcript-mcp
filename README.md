@@ -4,12 +4,12 @@
 
 # TranscriptFetch MCP Server
 
-A [Model Context Protocol](https://modelcontextprotocol.io) server that gives any MCP client (Claude Desktop, Cursor, and others) access to the [TranscriptFetch API](https://transcriptfetch.com): a production transcript API for YouTube, TikTok and Instagram, with AI transcription when captions are missing. Fetch transcripts, search videos, list channels and playlists, and check your credit balance.
+A [Model Context Protocol](https://modelcontextprotocol.io) server that gives any MCP client (Claude Desktop, Cursor, and others) access to the [TranscriptFetch API](https://transcriptfetch.com/?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp): a production transcript API for YouTube, TikTok and Instagram, with AI transcription when captions are missing. Fetch transcripts, search videos, list channels and playlists, and check your credit balance.
 
 ## Get an API key
 
-1. Create a free account at [transcriptfetch.com](https://transcriptfetch.com/sign-up). No card needed.
-2. Open [Dashboard, then API keys](https://transcriptfetch.com/app/keys) and create a key. It starts with `tf_live_`.
+1. Create a free account at [transcriptfetch.com](https://transcriptfetch.com/sign-up?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp). No card needed.
+2. Open [Dashboard, then API keys](https://transcriptfetch.com/app/keys?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp) and create a key. It starts with `tf_live_`.
 3. Put it in `TRANSCRIPTFETCH_API_KEY` in the client configuration below.
 
 Every account gets 50 free credits a month. Failures are free: a fetch that returns no transcript is never charged.
@@ -112,8 +112,8 @@ docker run --rm -i -e TRANSCRIPTFETCH_API_KEY=tf_live_... transcriptfetch-mcp
 
 ## Links
 
-- API docs: https://transcriptfetch.com/docs
-- MCP docs: https://transcriptfetch.com/docs/mcp
+- API docs: https://transcriptfetch.com/docs?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp
+- MCP docs: https://transcriptfetch.com/docs/mcp?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp
 - Node SDK: https://github.com/TranscriptFetch/transcript-api-node
 - Python SDK: https://github.com/TranscriptFetch/transcript-api-python
 

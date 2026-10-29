@@ -53,6 +53,54 @@ const ROUTES: Record<string, { path: string; body: (a: Args) => Record<string, u
   },
 };
 
+/**
+ * Transcripts on a listing, as on the hosted server (2026-10-29):
+ * search_videos and list_channel_videos take transcripts: N and attach the
+ * caption transcripts of the first N rows. The REST listings do not carry
+ * them, so this lists first and then fetches those rows through the batch
+ * endpoint in captions mode: 1 credit per transcript delivered, failures
+ * free, never paid AI transcription. Each text is cut at LIST_TRANSCRIPT_CHARS
+ * so a few long podcasts cannot flood the client's context; get_transcript
+ * returns the whole of one.
+ */
+const LIST_TRANSCRIPTS_MAX = 5;
+const LIST_TRANSCRIPT_CHARS = 12_000;
+const TAKES_TRANSCRIPTS = new Set(["search_videos", "list_channel_videos"]);
+
+function readTranscripts(raw: unknown): number {
+  if (raw == null) return 0;
+  const n = typeof raw === "string" && raw.trim() !== "" ? Number(raw) : raw;
+  if (typeof n !== "number" || !Number.isInteger(n) || n < 1 || n > LIST_TRANSCRIPTS_MAX) {
+    throw new Error(`"transcripts" must be a whole number from 1 to ${LIST_TRANSCRIPTS_MAX}.`);
+  }
+  return n;
+}
+
+type Entry = { outcome?: string; text?: string; language?: string | null; error?: { code?: string; message?: string } };
+
+async function attachTranscripts(client: ApiClient, data: unknown, n: number): Promise<unknown> {
+  const page = data as { videos?: Record<string, unknown>[] } | null;
+  const videos = page?.videos;
+  if (!Array.isArray(videos) || videos.length === 0) return data;
+  const picked = videos.slice(0, n);
+  const ids = picked.map((v) => String(v.url ?? v.video_id ?? v.videoId ?? ""));
+  const batch = (await client.post("/api/v2/transcripts/batch", { video_ids: ids, mode: "captions" })) as { results?: Entry[] } | null;
+  const results = batch?.results ?? [];
+  const withT = videos.map((v, i) => {
+    if (i >= picked.length) return v;
+    const e = results[i];
+    if (!e) return { ...v, transcript: { outcome: "error", reason: "Could not fetch this transcript right now." } };
+    if (e.outcome !== "ok" || !e.text) {
+      const none = e.error?.code === "no_captions" || e.error?.code === "no_transcript";
+      return { ...v, transcript: { outcome: none ? "no_transcript" : "error", reason: e.error?.message ?? "No caption transcript." } };
+    }
+    const truncated = e.text.length > LIST_TRANSCRIPT_CHARS;
+    const text = truncated ? `${e.text.slice(0, LIST_TRANSCRIPT_CHARS).replace(/\s+\S*$/, "")} ...` : e.text;
+    return { ...v, transcript: { outcome: "ok", text, language: e.language ?? null, ...(truncated ? { truncated: true } : {}) } };
+  });
+  return { ...page, videos: withT };
+}
+
 /** Run a tool by name and return its result as JSON text. */
 export async function callTool(client: ApiClient, name: string, args: Args): Promise<string> {
   // get_credits is a GET against /api/v2/me and takes no arguments, so it sits
@@ -67,6 +115,8 @@ export async function callTool(client: ApiClient, name: string, args: Args): Pro
 
   const route = ROUTES[name];
   if (!route) throw new Error(`Unknown tool: ${name}`);
+  const transcripts = TAKES_TRANSCRIPTS.has(name) ? readTranscripts(args?.transcripts) : 0;
   const data = await client.post(route.path, route.body(args ?? {}));
+  if (transcripts > 0) return JSON.stringify(await attachTranscripts(client, data, transcripts), null, 2);
   return JSON.stringify(data, null, 2);
 }

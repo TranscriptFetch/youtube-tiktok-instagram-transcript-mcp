@@ -3,7 +3,7 @@
 
 export const HOSTED_VERSION = "1.3.0";
 
-export const INSTRUCTIONS = "Fetch video transcripts (YouTube, TikTok, Instagram, or direct media file URLs) and discover YouTube videos. Use get_transcript for one source's full text, search_videos to find videos by keyword (on YouTube, filtered by upload date, length and captions), search_channels to find YouTube channels or playlists, list_channel_videos to enumerate a YouTube channel (its videos, Shorts or live streams, sorted or searched) or a TikTok or Instagram profile, list_channel_playlists for a YouTube channel's playlists or podcasts, and list_playlist_videos for a YouTube or TikTok playlist. get_credits checks the remaining balance for free. Successful caption fetches and listings cost 1 credit; AI Fallback Transcription of the audio costs 1 credit per started 5 minutes of audio and is billed only on delivery. Failures are free.";
+export const INSTRUCTIONS = "Fetch video transcripts (YouTube, TikTok, Instagram, or direct media file URLs) and discover YouTube videos. Use get_transcript for one source's full text, search_videos to find videos by keyword (on YouTube, filtered by upload date, length and captions), search_channels to find YouTube channels or playlists, list_channel_videos to enumerate a YouTube channel (its videos, Shorts or live streams, sorted or searched) or a TikTok or Instagram profile, list_channel_playlists for a YouTube channel's playlists or podcasts, and list_playlist_videos for a YouTube or TikTok playlist. Titles say what a video is called, not what is said in it: to summarize what a creator talks about or answer a question about the content, read the transcripts of the most relevant few videos (search_videos and list_channel_videos can attach them with transcripts, or call get_transcript per video). get_credits checks the remaining balance for free. Successful caption fetches and listings cost 1 credit; AI Fallback Transcription of the audio costs 1 credit per started 5 minutes of audio and is billed only on delivery. Failures are free.";
 
 export const TOOL_DEFS = [
   {
@@ -50,7 +50,7 @@ export const TOOL_DEFS = [
   {
     "name": "search_videos",
     "title": "Search videos",
-    "description": "Search for videos matching a query on YouTube (default), TikTok, or Instagram. Returns titles, ids, durations, and URLs that get_transcript accepts directly. On YouTube, upload_date, duration, sort and captions narrow the results; search_channels finds channels or playlists instead.",
+    "description": "Search for videos matching a query on YouTube (default), TikTok, or Instagram. Returns titles, ids, durations, and URLs that get_transcript accepts directly. On YouTube, upload_date, duration, sort and captions narrow the results; search_channels finds channels or playlists instead. To read what the videos say rather than only their titles, set transcripts to N: the caption transcripts of the first N rows (at most 5) come back in the same call.",
     "annotations": {
       "title": "Search videos",
       "readOnlyHint": true,
@@ -113,6 +113,12 @@ export const TOOL_DEFS = [
           "minimum": 1,
           "maximum": 50,
           "description": "Max results to return (1–50). Defaults to 5."
+        },
+        "transcripts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Also return the caption transcripts of the first N videos (1-5), each cut at 12,000 characters. Captions only: a video without captions (most Instagram reels) comes back with outcome no_transcript, and get_transcript transcribes its audio. 1 credit per transcript delivered, on top of the listing's; failures are free."
         }
       },
       "required": [
@@ -164,7 +170,7 @@ export const TOOL_DEFS = [
   {
     "name": "list_channel_videos",
     "title": "List channel videos",
-    "description": "List a creator's items, newest first by default. Accepts a YouTube channel (@handle, UC… id, or URL), a TikTok profile URL (tiktok.com/@user), or an Instagram profile URL. On YouTube, tab picks the videos, shorts or live tab, sort orders it, and query searches inside the channel. Every row's url can be passed straight to get_transcript.",
+    "description": "List a creator's items, newest first by default. Accepts a YouTube channel (@handle, UC… id, or URL), a TikTok profile URL (tiktok.com/@user), or an Instagram profile URL. On YouTube, tab picks the videos, shorts or live tab, sort orders it, and query searches inside the channel. Every row's url can be passed straight to get_transcript. To read what the videos say rather than only their titles, set transcripts to N: the caption transcripts of the first N rows (at most 5) come back in the same call.",
     "annotations": {
       "title": "List channel videos",
       "readOnlyHint": true,
@@ -210,6 +216,12 @@ export const TOOL_DEFS = [
           "minimum": 1,
           "maximum": 50,
           "description": "Max results to return (1–50). Defaults to 5."
+        },
+        "transcripts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Also return the caption transcripts of the first N videos (1-5), each cut at 12,000 characters. Captions only: a video without captions (most Instagram reels) comes back with outcome no_transcript, and get_transcript transcribes its audio. 1 credit per transcript delivered, on top of the listing's; failures are free."
         }
       },
       "required": [

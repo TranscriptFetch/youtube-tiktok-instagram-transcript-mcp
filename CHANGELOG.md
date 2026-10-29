@@ -3,6 +3,23 @@
 All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-10-29
+
+### Added
+
+- `transcripts` on `search_videos` and `list_channel_videos`: set it to N (1-5)
+  and the caption transcripts of the first N videos come back in the same
+  call, each cut at 12,000 characters (`truncated: true` says so). Captions
+  only, so a listing never starts paid AI transcription; 1 credit per
+  transcript delivered, failures free. `get_transcript` still returns a whole
+  transcript and transcribes the audio when there are no captions.
+
+### Changed
+
+- Server instructions and the listing tools' descriptions now say that titles
+  name a video and transcripts hold what was said, so a client summarizing a
+  creator reads the transcripts (synced from the hosted server's card).
+
 ## [0.3.0] - 2026-10-28
 
 ### Added

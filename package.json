@@ -1,6 +1,6 @@
 {
   "name": "transcriptfetch-mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Model Context Protocol (MCP) server for TranscriptFetch, a production transcript API: give Claude, Cursor, or any MCP client transcripts from YouTube, TikTok, Instagram and media URLs, with automatic AI transcription when captions don't exist - plus video search, channel and playlist listing.",
   "keywords": [
     "mcp",

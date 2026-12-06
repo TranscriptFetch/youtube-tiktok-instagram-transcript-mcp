@@ -12,7 +12,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives an
 2. Open [Dashboard, then API keys](https://transcriptfetch.com/app/keys?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp) and create a key. It starts with `tf_live_`.
 3. Put it in `TRANSCRIPTFETCH_API_KEY` in the client configuration below.
 
-Every account gets 50 free credits a month. Failures are free: a fetch that returns no transcript is never charged.
+Every new account gets 50 free credits. Failures are free: a fetch that returns no transcript is never charged.
 
 Runs locally over stdio and calls the TranscriptFetch API with your key. Prefer a hosted, remote server? Point your client at `https://transcriptfetch.com/mcp` instead (OAuth or API key). The hosted server waits inline for short-form AI transcription, so no polling is needed there.
 
@@ -116,10 +116,11 @@ docker run --rm -i -e TRANSCRIPTFETCH_API_KEY=tf_live_... transcriptfetch-mcp
 
 ## Links
 
+- What the server does on each platform: [YouTube MCP server](https://transcriptfetch.com/youtube-mcp-server?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp), [TikTok MCP server](https://transcriptfetch.com/tiktok-mcp-server?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp) and [Instagram MCP server](https://transcriptfetch.com/instagram-mcp-server?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp)
 - API docs: https://transcriptfetch.com/docs?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp
 - MCP docs: https://transcriptfetch.com/docs/mcp?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp
 - Node SDK: https://github.com/TranscriptFetch/transcript-api-node
-- Python SDK: https://github.com/TranscriptFetch/transcript-api-python
+- Python SDK: https://github.com/TranscriptFetch/youtube-transcript-api-python
 
 ## License
 

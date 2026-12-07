@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.2] - 2026-12-06
+
+### Changed
+
+- README: links to the YouTube, TikTok and Instagram MCP server pages, and the
+  free credits are a one-time 50 (they stopped refilling monthly on
+  2026-11-01).
+- `repository` in package.json names the repository's current address.
+
 ## [0.3.1] - 2026-10-29
 
 ### Added

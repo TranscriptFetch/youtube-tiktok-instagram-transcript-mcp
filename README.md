@@ -2,9 +2,9 @@
   <img src="https://raw.githubusercontent.com/TranscriptFetch/youtube-tiktok-instagram-transcript-mcp/main/assets/logo.png" alt="TranscriptFetch" width="84" height="84" />
 </p>
 
-# TranscriptFetch MCP Server
+# TranscriptFetch MCP Server: YouTube, TikTok and Instagram transcripts
 
-A [Model Context Protocol](https://modelcontextprotocol.io) server that gives any MCP client (Claude Desktop, Cursor, and others) access to the [TranscriptFetch API](https://transcriptfetch.com/?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp): a production transcript API for YouTube, TikTok and Instagram, with AI transcription when captions are missing. Fetch transcripts, search videos, list channels and playlists, and check your credit balance.
+A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives Claude, Cursor and any other MCP client the transcript of a YouTube, TikTok or Instagram video from its URL: the video's captions or subtitles with timestamps, or an AI transcription of the speech when it has none. It runs on the [TranscriptFetch API](https://transcriptfetch.com/?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp), a production transcript API. Fetch transcripts, search videos, list channels, profiles and playlists, and check your credit balance.
 
 ## Get an API key
 
@@ -31,6 +31,10 @@ Runs locally over stdio and calls the TranscriptFetch API with your key. Prefer 
 These are the same seven tools, with the same inputs, as the hosted server at `https://transcriptfetch.com/mcp`: `npm run sync-tools` regenerates them from its public card.
 
 Pricing is per successful result: a caption fetch or a video list costs 1 credit, and AI transcription of the audio costs 1 credit per started 5 minutes of audio, charged only on delivery. Failed, blocked and empty results are never charged, which matters on short-form video where many clips have no speech at all.
+
+## TikTok video transcripts
+
+Give `get_transcript` a TikTok video URL, a `vm.tiktok.com` or `vt.tiktok.com` share link, or the text TikTok's share button copies, and it returns the transcript with timestamps: from the video's captions and subtitles when it has them, or transcribed from the audio when it has none. `search_videos` searches TikTok, `list_channel_videos` lists a TikTok profile's videos and `list_playlist_videos` a TikTok playlist's, so Claude or Cursor can pull a batch of TikTok transcripts in one conversation. More on the [TikTok MCP server](https://transcriptfetch.com/tiktok-mcp-server?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp) page.
 
 ## Install
 
@@ -76,11 +80,20 @@ Add this to `claude_desktop_config.json` (Settings then Developer then Edit Conf
 }
 ```
 
+### Claude Code
+
+Add the hosted server with one command:
+
+```bash
+claude mcp add --transport http transcriptfetch https://transcriptfetch.com/mcp \
+  --header "Authorization: Bearer tf_live_..."
+```
+
 ### Cursor
 
-Add the same block under `mcpServers` in your Cursor MCP settings.
+Add the same block under `mcpServers` in your Cursor MCP settings (`~/.cursor/mcp.json`).
 
-Restart the client, and the five tools appear.
+Restart the client, and the seven tools appear.
 
 ## Example
 
@@ -91,6 +104,8 @@ Once connected, ask your assistant naturally:
 > Search YouTube for "how transformers work" and list the top 5 videos.
 
 > List the latest videos from @lexfridman and pull the transcript of the newest one.
+
+> Get the transcripts of the five newest TikTok videos from @nasa and summarize what each one covers.
 
 > How many TranscriptFetch credits do I have left?
 

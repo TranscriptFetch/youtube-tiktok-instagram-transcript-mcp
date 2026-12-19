@@ -95,6 +95,16 @@ Add the same block under `mcpServers` in your Cursor MCP settings (`~/.cursor/mc
 
 Restart the client, and the seven tools appear.
 
+### Gemini CLI
+
+This repository is also a Gemini CLI extension. It connects to the hosted server at `https://transcriptfetch.com/mcp`:
+
+```bash
+gemini extensions install https://github.com/TranscriptFetch/youtube-tiktok-instagram-transcript-mcp
+```
+
+Then run `/mcp auth transcriptfetch` in Gemini CLI to sign in with your TranscriptFetch account. The hosted server has the twelve tools listed at [transcriptfetch.com/docs/mcp](https://transcriptfetch.com/docs/mcp).
+
 ## Example
 
 Once connected, ask your assistant naturally:

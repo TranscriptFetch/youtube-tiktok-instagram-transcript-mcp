@@ -1,0 +1,10 @@
+{
+  "name": "transcriptfetch",
+  "version": "1.0.0",
+  "description": "YouTube, TikTok and Instagram transcripts for Gemini CLI, plus video search and channel and playlist listing, through the hosted TranscriptFetch MCP server.",
+  "mcpServers": {
+    "transcriptfetch": {
+      "httpUrl": "https://transcriptfetch.com/mcp"
+    }
+  }
+}

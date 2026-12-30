@@ -3,16 +3,18 @@
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { createClient } from "./client.js";
+import { MONITOR_INSTRUCTIONS } from "./monitors.js";
 import { INSTRUCTIONS } from "./tool-defs.js";
 import { callTool, TOOLS } from "./tools.js";
 import { VERSION } from "./version.js";
 
 // Server-level guidance sent on initialize: the hosted server's own text
-// (src/tool-defs.ts), so both servers describe the same tools the same way.
+// (src/tool-defs.ts) and what it adds about monitors, so both servers describe
+// the same tools the same way.
 export function buildServer(): Server {
   const server = new Server(
     { name: "transcriptfetch", version: VERSION },
-    { capabilities: { tools: {} }, instructions: INSTRUCTIONS },
+    { capabilities: { tools: {} }, instructions: INSTRUCTIONS + MONITOR_INSTRUCTIONS },
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: TOOLS }));

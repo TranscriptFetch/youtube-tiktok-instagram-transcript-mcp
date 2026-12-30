@@ -27,10 +27,19 @@ Runs locally over stdio and calls the TranscriptFetch API with your key. Prefer 
 | `list_channel_playlists` | A YouTube channel's playlists, or its podcasts |
 | `list_playlist_videos` | A YouTube or TikTok playlist's videos |
 | `get_credits` | Remaining credit balance for the key. Never billed |
+| `create_monitor` | Watch a YouTube channel or a TikTok or Instagram profile for new videos, on a schedule |
+| `list_monitors` | The account's monitors and its limits. Free |
+| `get_new_videos` | The new videos the monitors found, with transcripts when the monitor delivers them. Free |
+| `check_monitor_now` | Run one monitor's check at once |
+| `delete_monitor` | Remove a monitor |
 
-These are the same seven tools, with the same inputs, as the hosted server at `https://transcriptfetch.com/mcp`: `npm run sync-tools` regenerates them from its public card.
+`search_videos` and `list_channel_videos` can return transcripts with the list: set `transcripts` to 1 to 5. On YouTube and TikTok, `language` picks the caption track, there and on `get_transcript`.
+
+These are the same twelve tools, with the same inputs, as the hosted server at `https://transcriptfetch.com/mcp`: `npm run sync-tools` regenerates them from its public card.
 
 Pricing is per successful result: a caption fetch or a video list costs 1 credit, and AI transcription of the audio costs 1 credit per started 5 minutes of audio, charged only on delivery. Failed, blocked and empty results are never charged, which matters on short-form video where many clips have no speech at all.
+
+Monitors are different: creating one costs 1 credit, and so does every check, whether or not it finds anything. A check whose listing fails is free. Without a paid plan you can have 5 monitors, checked at most daily; any paid plan allows 100, checked as often as every 15 minutes.
 
 ## TikTok video transcripts
 
@@ -55,12 +64,12 @@ Requires Node 18+.
 ### Run from source
 
 ```bash
-git clone https://github.com/TranscriptFetch/mcp-server
-cd mcp-server && npm install && npm run build
+git clone https://github.com/TranscriptFetch/youtube-tiktok-instagram-transcript-mcp
+cd youtube-tiktok-instagram-transcript-mcp && npm install && npm run build
 ```
 
 Then point your client at the built entrypoint with `"command": "node"` and
-`"args": ["/absolute/path/to/mcp-server/dist/index.js"]`.
+`"args": ["/absolute/path/to/youtube-tiktok-instagram-transcript-mcp/dist/index.js"]`.
 
 ## Client configuration
 
@@ -93,7 +102,7 @@ claude mcp add --transport http transcriptfetch https://transcriptfetch.com/mcp 
 
 Add the same block under `mcpServers` in your Cursor MCP settings (`~/.cursor/mcp.json`).
 
-Restart the client, and the seven tools appear.
+Restart the client, and the twelve tools appear.
 
 ### Gemini CLI
 
@@ -103,7 +112,7 @@ This repository is also a Gemini CLI extension. It connects to the hosted server
 gemini extensions install https://github.com/TranscriptFetch/youtube-tiktok-instagram-transcript-mcp
 ```
 
-Then run `/mcp auth transcriptfetch` in Gemini CLI to sign in with your TranscriptFetch account. The hosted server has the twelve tools listed at [transcriptfetch.com/docs/mcp](https://transcriptfetch.com/docs/mcp).
+Then run `/mcp auth transcriptfetch` in Gemini CLI to sign in with your TranscriptFetch account. The hosted server has the same tools, listed at [transcriptfetch.com/docs/mcp](https://transcriptfetch.com/docs/mcp).
 
 ## Example
 
@@ -118,6 +127,8 @@ Once connected, ask your assistant naturally:
 > Get the transcripts of the five newest TikTok videos from @nasa and summarize what each one covers.
 
 > How many TranscriptFetch credits do I have left?
+
+> Anything new on the channels I am monitoring?
 
 The assistant picks the matching tool and works from the returned transcript or video list.
 

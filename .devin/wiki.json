@@ -1,7 +1,7 @@
 {
   "repo_notes": [
     {
-      "content": "TranscriptFetch is one transcript API for YouTube, TikTok and Instagram, from one video to whole channels. This repository is its local MCP server, the npm package transcriptfetch-mcp, which runs over stdio and calls the TranscriptFetch API with the user's key. The same seven tools are also on the hosted server at https://transcriptfetch.com/mcp, which needs no install.",
+      "content": "TranscriptFetch is one transcript API for YouTube, TikTok and Instagram, from one video to whole channels. This repository is its local MCP server, the npm package transcriptfetch-mcp, which runs over stdio and calls the TranscriptFetch API with the user's key. The same twelve tools are also on the hosted server at https://transcriptfetch.com/mcp, which needs no install.",
       "author": "TranscriptFetch"
     },
     {
@@ -9,7 +9,7 @@
       "author": "TranscriptFetch"
     },
     {
-      "content": "Pricing facts: 1 credit for a captioned video or a page of a listing, failed fetches are free, a new account gets 50 free credits once, and AI transcription of a video without captions is 1 credit per started 5 minutes, charged only when it is delivered. Link https://transcriptfetch.com/pricing for plans.",
+      "content": "Pricing facts: 1 credit for a captioned video or a page of a listing, failed fetches are free, a new account gets 50 free credits once, and AI transcription of a video without captions is 1 credit per started 5 minutes, charged only when it is delivered. Creating a monitor is 1 credit and so is each of its checks. Link https://transcriptfetch.com/pricing for plans.",
       "author": "TranscriptFetch"
     }
   ],
@@ -24,7 +24,7 @@
     },
     {
       "title": "Tools",
-      "purpose": "Each of the seven tools, its inputs and what it returns, for YouTube, TikTok and Instagram."
+      "purpose": "Each of the twelve tools, its inputs and what it returns, for YouTube, TikTok and Instagram."
     },
     {
       "title": "Credits and videos without captions",

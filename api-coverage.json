@@ -1,0 +1,81 @@
+{
+  "covers": {
+    "POST /api/v2/transcripts/video": [
+      "video",
+      "mode",
+      "language",
+      "timestamps",
+      "markdown",
+      "chunks"
+    ],
+    "POST /api/v2/transcripts/channel": [
+      "channel",
+      "tab",
+      "sort",
+      "query",
+      "limit"
+    ],
+    "POST /api/v2/transcripts/playlist": [
+      "playlist",
+      "limit"
+    ],
+    "POST /api/v2/transcripts/search": [
+      "query",
+      "platform",
+      "type",
+      "upload_date",
+      "duration",
+      "sort",
+      "captions",
+      "limit"
+    ],
+    "POST /api/v2/transcripts/batch": [
+      "video_ids",
+      "mode",
+      "language"
+    ],
+    "GET /api/v2/me": [],
+    "GET /api/v2/monitors": [
+      "since"
+    ],
+    "POST /api/v2/monitors": [
+      "target",
+      "platform",
+      "tab",
+      "interval_minutes",
+      "transcripts",
+      "name",
+      "webhook_url"
+    ],
+    "GET /api/v2/monitors/{monitorId}": [],
+    "DELETE /api/v2/monitors/{monitorId}": [],
+    "GET /api/v2/monitors/{monitorId}/events": [
+      "limit",
+      "cursor",
+      "since"
+    ],
+    "POST /api/v2/monitors/{monitorId}/check": []
+  },
+  "leaves_out": {
+    "POST /api/v2/transcripts/video callback_url": "an MCP client has no address to receive it",
+    "POST /api/v2/transcripts/video ai_fallback": "legacy alias of mode, which the tool sends",
+    "POST /api/v2/transcripts/channel cursor": "the hosted tool has no such input",
+    "POST /api/v2/transcripts/channel since_video_id": "the hosted tool has no such input",
+    "POST /api/v2/transcripts/playlist cursor": "the hosted tool has no such input",
+    "POST /api/v2/transcripts/search cursor": "the hosted tool has no such input",
+    "POST /api/v2/transcripts/search transcripts": "transcripts are attached through batch, to the first N rows only",
+    "POST /api/v2/transcripts/batch markdown": "batch only attaches text to listings",
+    "POST /api/v2/transcripts/batch chunks": "batch only attaches text to listings",
+    "GET /api/v2/transcripts/jobs/{jobId}": "get_transcript is called again instead, as on the hosted server",
+    "POST /api/v2/monitors type": "channel is the only type and the default",
+    "POST /api/v2/monitors markdown": "the hosted tool has no such input",
+    "POST /api/v2/monitors chunks": "the hosted tool has no such input",
+    "PATCH /api/v2/monitors/{monitorId}": "the hosted server has no update tool",
+    "GET /api/v2/monitors/{monitorId} since": "list_monitors answers what is new",
+    "GET /api/v2/jobs/channel": "planned separately",
+    "POST /api/v2/jobs/channel": "planned separately",
+    "GET /api/v2/jobs/channel/{channelJobId}": "planned separately",
+    "DELETE /api/v2/jobs/channel/{channelJobId}": "planned separately",
+    "GET /api/v2/health": "a service check, not something a user asks for"
+  }
+}

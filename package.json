@@ -1,7 +1,7 @@
 {
   "name": "transcriptfetch-mcp",
-  "version": "0.3.2",
-  "description": "Model Context Protocol (MCP) server for TranscriptFetch, a production transcript API: give Claude, Cursor, or any MCP client transcripts from YouTube, TikTok, Instagram and media URLs, with automatic AI transcription when captions don't exist - plus video search, channel and playlist listing.",
+  "version": "0.4.0",
+  "description": "Model Context Protocol (MCP) server for TranscriptFetch, a production transcript API: give Claude, Cursor, or any MCP client transcripts from YouTube, TikTok, Instagram and media URLs, with automatic AI transcription when captions don't exist - plus video search, channel and playlist listing and monitors for new videos.",
   "keywords": [
     "mcp",
     "mcp-server",
@@ -46,6 +46,7 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
     "start": "node dist/index.js",
     "sync-tools": "node scripts/sync-tools.mjs",
     "prepublishOnly": "npm run build"

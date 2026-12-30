@@ -1,11 +1,12 @@
 /**
  * Tool catalog + handlers. The definitions are generated from the hosted
  * TranscriptFetch MCP server's public card (src/tool-defs.ts, refreshed by
- * `npm run sync-tools`), so both servers advertise the same seven tools. Each
- * tool maps to a v2 API endpoint.
+ * `npm run sync-tools`), so both servers advertise the same twelve tools. Each
+ * tool calls the v2 API; the monitor tools are in monitors.ts.
  */
 
-import type { ApiClient } from "./client.js";
+import { ApiError, type ApiClient } from "./client.js";
+import { MONITOR_TOOLS } from "./monitors.js";
 import { TOOL_DEFS } from "./tool-defs.js";
 
 export const TOOLS = TOOL_DEFS;
@@ -27,7 +28,7 @@ const ROUTES: Record<string, { path: string; body: (a: Args) => Record<string, u
     // video has none but likely has speech, transcribes the audio, billed on
     // delivery. ai_fallback: true goes straight to the audio (mode "audio").
     body: (a) => ({
-      ...pick(a, ["video", "timestamps", "markdown", "chunks"]),
+      ...pick(a, ["video", "language", "timestamps", "markdown", "chunks"]),
       ...(a.ai_fallback === true ? { mode: "audio" } : {}),
     }),
   },
@@ -57,7 +58,7 @@ const ROUTES: Record<string, { path: string; body: (a: Args) => Record<string, u
  * Transcripts on a listing, as on the hosted server (2026-10-29):
  * search_videos and list_channel_videos take transcripts: N and attach the
  * caption transcripts of the first N rows. The REST listings do not carry
- * them, so this lists first and then fetches those rows through the batch
+ * them on channel listings, so this lists first and then fetches those rows through the batch
  * endpoint in captions mode: 1 credit per transcript delivered, failures
  * free, never paid AI transcription. Each text is cut at LIST_TRANSCRIPT_CHARS
  * so a few long podcasts cannot flood the client's context; get_transcript
@@ -76,22 +77,52 @@ function readTranscripts(raw: unknown): number {
   return n;
 }
 
+/** The listing tools' `language`: the caption language of the transcripts they attach. */
+function readLanguage(a: Args, transcripts: number): string | undefined {
+  if (a.language == null || a.language === "") return undefined;
+  if (transcripts === 0) {
+    throw new Error('"language" picks the caption language of the transcripts: pass "transcripts" too.');
+  }
+  // Checked before the listing, so a refused language costs nothing.
+  if (a.platform === "instagram" || String(a.channel ?? "").toLowerCase().includes("instagram.com")) {
+    throw new Error('"language" is only supported for YouTube and TikTok.');
+  }
+  return String(a.language);
+}
+
 type Entry = { outcome?: string; text?: string; language?: string | null; error?: { code?: string; message?: string } };
 
-async function attachTranscripts(client: ApiClient, data: unknown, n: number): Promise<unknown> {
+async function attachTranscripts(
+  client: ApiClient,
+  data: unknown,
+  n: number,
+  language: string | undefined,
+): Promise<unknown> {
   const page = data as { videos?: Record<string, unknown>[] } | null;
   const videos = page?.videos;
   if (!Array.isArray(videos) || videos.length === 0) return data;
   const picked = videos.slice(0, n);
   const ids = picked.map((v) => String(v.url ?? v.video_id ?? v.videoId ?? ""));
-  const batch = (await client.post("/api/v2/transcripts/batch", { video_ids: ids, mode: "captions" })) as { results?: Entry[] } | null;
-  const results = batch?.results ?? [];
+  // A batch refused as a whole (a bad language code, say) keeps the listing,
+  // which has already been paid for.
+  let results: Entry[] = [];
+  let refused: string | undefined;
+  try {
+    const batch = (await client.post("/api/v2/transcripts/batch", {
+      video_ids: ids,
+      mode: "captions",
+      ...(language !== undefined ? { language } : {}),
+    })) as { results?: Entry[] } | null;
+    results = batch?.results ?? [];
+  } catch (err) {
+    refused = err instanceof Error ? err.message : String(err);
+  }
   const withT = videos.map((v, i) => {
     if (i >= picked.length) return v;
     const e = results[i];
-    if (!e) return { ...v, transcript: { outcome: "error", reason: "Could not fetch this transcript right now." } };
+    if (!e) return { ...v, transcript: { outcome: "error", reason: refused ?? "Could not fetch this transcript right now." } };
     if (e.outcome !== "ok" || !e.text) {
-      const none = e.error?.code === "no_captions" || e.error?.code === "no_transcript";
+      const none = ["no_captions", "no_transcript", "language_unavailable"].includes(e.error?.code ?? "");
       return { ...v, transcript: { outcome: none ? "no_transcript" : "error", reason: e.error?.message ?? "No caption transcript." } };
     }
     const truncated = e.text.length > LIST_TRANSCRIPT_CHARS;
@@ -113,10 +144,33 @@ export async function callTool(client: ApiClient, name: string, args: Args): Pro
     return JSON.stringify(data, null, 2);
   }
 
+  const monitorTool = MONITOR_TOOLS[name];
+  if (monitorTool) return JSON.stringify(await monitorTool(client, args ?? {}), null, 2);
+
   const route = ROUTES[name];
   if (!route) throw new Error(`Unknown tool: ${name}`);
   const transcripts = TAKES_TRANSCRIPTS.has(name) ? readTranscripts(args?.transcripts) : 0;
-  const data = await client.post(route.path, route.body(args ?? {}));
-  if (transcripts > 0) return JSON.stringify(await attachTranscripts(client, data, transcripts), null, 2);
+  const language = TAKES_TRANSCRIPTS.has(name) ? readLanguage(args ?? {}, transcripts) : undefined;
+  let data: unknown;
+  try {
+    data = await client.post(route.path, route.body(args ?? {}));
+  } catch (err) {
+    // No caption track in the language asked for: an answer that names the
+    // tracks the video has, as the hosted tool gives, not a failure.
+    if (err instanceof ApiError && err.code === "language_unavailable") {
+      return JSON.stringify(
+        {
+          outcome: "no_transcript",
+          reason: err.code,
+          message: err.message,
+          languages: err.details?.available ?? [],
+        },
+        null,
+        2,
+      );
+    }
+    throw err;
+  }
+  if (transcripts > 0) return JSON.stringify(await attachTranscripts(client, data, transcripts, language), null, 2);
   return JSON.stringify(data, null, 2);
 }

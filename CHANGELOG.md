@@ -3,6 +3,26 @@
 All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-30
+
+### Added
+
+- Monitor tools, as on the hosted server: `create_monitor`, `list_monitors`,
+  `get_new_videos`, `check_monitor_now` and `delete_monitor`, to watch a YouTube
+  channel or a TikTok or Instagram profile for new videos. Creating a monitor
+  costs 1 credit and so does every check.
+- `language` on `get_transcript`: the caption track to return, on YouTube and
+  TikTok. When the video has no track in it, nothing is charged and the result
+  lists the languages it has.
+- `language` on `search_videos` and `list_channel_videos`: the caption language
+  of the transcripts that `transcripts` attaches.
+
+### Changed
+
+- Tool descriptions and server instructions are synced with the hosted server.
+- A listing is kept when the transcripts asked for with it are refused; each row
+  says why.
+
 ## [0.3.2] - 2026-12-06
 
 ### Changed

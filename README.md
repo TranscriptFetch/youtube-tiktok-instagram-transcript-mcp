@@ -4,6 +4,8 @@
 
 # TranscriptFetch MCP Server: YouTube, TikTok and Instagram transcripts
 
+[![Emerging in Awesome AI Agents](https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da)](https://nipunaranasinghe.github.io/awesome-ai-agents/#emerging?q=TranscriptFetch)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives Claude, Cursor and any other MCP client the transcript of a YouTube, TikTok or Instagram video from its URL: the video's captions or subtitles with timestamps, or an AI transcription of the speech when it has none. It runs on the [TranscriptFetch API](https://transcriptfetch.com/?utm_source=github&utm_medium=mcp&utm_campaign=youtube-tiktok-instagram-transcript-mcp), a production transcript API. Fetch transcripts, search videos, list channels, profiles and playlists, and check your credit balance.
 
 ## Get an API key
